@@ -1,0 +1,612 @@
+@prefix : <http://f1.aksw.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://f1.aksw.org/ontology#> .
+
+<http://f1.aksw.org/ontology#>  rdf:type owl:Ontology ;
+                                <http://purl.org/dc/terms/creator> "Paulo do Carmo" ;
+                                <http://purl.org/dc/terms/description> "The F1 ontology consists of all information on how to relate data about the Formula 1 races, drivers, constructors, qualifying, circuits, lap times, pit stops, championships from 1950 till the latest 2024 season."@en ;
+                                <http://purl.org/dc/terms/rights> "Copyright © 2025"@en ;
+                                <http://purl.org/dc/terms/title> "f1: Formula 1 World Championship (1950 - 2024)"@en ;
+                                <http://purl.org/vocab/vann/preferredNamespacePrefix> "f1" ;
+                                <http://purl.org/vocab/vann/preferredNamespaceUri> "http://f1.aksw.org/ontology#" ;
+                                rdfs:comment "The F1 ontology consists of all information on how to relate data about the Formula 1 races, drivers, constructors, qualifying, circuits, lap times, pit stops, championships from 1950 till the latest 2024 season."@en ;
+                                rdfs:label "f1: Formula 1 World Championship (1950 - 2024)"@en ;
+                                owl:versionInfo "SNAPSHOT" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/rights
+<http://purl.org/dc/terms/rights> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://nubbekg.aksw.org/ontology#achievedBy
+:achievedBy rdf:type owl:ObjectProperty ;
+               rdfs:domain :Result ;
+               rdfs:range :Driver ;
+               rdfs:comment "A result was achieved by a driver."@en ;
+               rdfs:label "achieved by"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#drivenBy
+:drivenBy rdf:type owl:ObjectProperty ;
+             rdfs:domain :LapTime ;
+             rdfs:range :Driver ;
+             rdfs:comment "A lap time driven by a driver."@en ;
+             rdfs:label "driven by"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#isIdentifiedBy
+:isIdentifiedBy rdf:type owl:ObjectProperty ;
+           rdfs:domain :Result ;
+           rdfs:range :Status ;
+           rdfs:comment "A result is identified by a status."@en ;
+           rdfs:label "identified by"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#acquiredBy
+:acquiredBy rdf:type owl:ObjectProperty ;
+             rdfs:domain :Result ;
+             rdfs:range :Constructor ;
+             rdfs:comment "A constructor achieved a result."@en ;
+             rdfs:label "acquired by"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#achievedIn
+:achievedIn rdf:type owl:ObjectProperty ;
+                rdfs:domain :Result ;
+                rdfs:range :Race ;
+                rdfs:comment "A result happened in a race."@en ;
+                rdfs:label "achieved in"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#wasOrganizedAt
+:wasOrganizedAt rdf:type owl:ObjectProperty ;
+                rdfs:domain :Race ;
+                rdfs:range :Season ;
+                rdfs:comment "A race was organized in a season."@en ;
+                rdfs:label "was organized at"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#heldAt
+:heldAt rdf:type owl:ObjectProperty ;
+           rdfs:domain :Race ;
+           rdfs:range :Circuit ;
+           rdfs:comment "A race was held at a circuit."@en ;
+           rdfs:label "held at"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#drivenIn
+:drivenIn rdf:type owl:ObjectProperty ;
+                      rdfs:domain :LapTime ;
+                      rdfs:range :Race ;
+                      rdfs:comment "A lap time is driven in a race."@en ;
+                      rdfs:label "driven in"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#qualifiedBy
+:qualifiedBy rdf:type owl:ObjectProperty ;
+           rdfs:domain :Qualifying ;
+           rdfs:range :Driver ;
+           rdfs:comment "A qualifying result achieved by the driver."@en ;
+           rdfs:label "qualified by"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#qualifiedAt
+:qualifiedAt rdf:type owl:ObjectProperty ;
+           rdfs:domain :Qualifying  ;
+           rdfs:range :Race ;
+           rdfs:comment "A race where the qualifying even was held at."@en ;
+           rdfs:label "qualified at"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#qualifiedWith
+:qualifiedWith rdf:type owl:ObjectProperty ;
+           rdfs:domain :Qualifying ;
+           rdfs:range :Constructor ;
+           rdfs:comment "A constructor where the driver qualified with their car."@en ;
+           rdfs:label "qualified with"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#locatedAt
+:locatedAt rdf:type owl:ObjectProperty ;
+           rdfs:domain :Circuit ;
+           rdfs:range :Location ;
+           rdfs:comment "A location where a circuit is located at."@en ;
+           rdfs:label "located at"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#whoStopped
+:whoStopped rdf:type owl:ObjectProperty ;
+           rdfs:domain :PitStop ;
+           rdfs:range :Driver ;
+           rdfs:comment "A driver who stopped at the pit stop."@en ;
+           rdfs:label "who stopped"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#stoppedAt
+:stoppedAt rdf:type owl:ObjectProperty ;
+           rdfs:domain :PitStop ;
+           rdfs:range :Race ;
+           rdfs:comment "A pit stop happened at a race."@en ;
+           rdfs:label "stopped at"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://nubbekg.aksw.org/ontology#circuitName
+:circuitName rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Circuit ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Given name of a circuit."@en ;
+            rdfs:label "circuit name"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#circuitWiki
+:circuitWiki rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Circuit ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Wikipedia article url from a circuit."@en ;
+            rdfs:label "circuit wiki"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#locationName
+:locationName rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Location ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Name of a location where a circuit is located. Typically a city or a state."@en ;
+                  rdfs:label "location name"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#country
+:country rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Location ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Country where a circuit is located."@en ;
+            rdfs:label "country"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#latitude
+:latitude rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Location ;
+            rdfs:range xsd:float ;
+            rdfs:comment "Latitude where a circuit is located."@en ;
+            rdfs:label "latitude"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#longitude
+:longitude rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Location ;
+            rdfs:range xsd:float ;
+            rdfs:comment "Longitude where a circuit is located."@en ;
+            rdfs:label "longitude"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#points
+:points rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Result ;
+            rdfs:range xsd:float ;
+            rdfs:comment "Amount of points obtained by a result in a race event."@en ;
+            rdfs:label "points"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#constructorName
+:constructorName rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Constructor ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Given name of a constructor."@en ;
+                  rdfs:label "constructor name"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#constructorNationality
+:constructorNationality rdf:type owl:DatatypeProperty ;
+                        rdfs:domain :Constructor ;
+                        rdfs:range xsd:string ;
+                        rdfs:comment "Nationality a constructor."@en ;
+                        rdfs:label "constructor nationality"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#constructorWiki
+:constructorWiki rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Constructor ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Wikipedia article url from a circuit."@en ;
+                  rdfs:label "constructor wiki"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#driverNumber
+:driverNumber rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Driver ;
+                  rdfs:range xsd:int ;
+                  rdfs:comment "Number used by a driver."@en ;
+                  rdfs:label "driver number"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#driverCode
+:driverCode rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Driver ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Three letters driver code used by a driver."@en ;
+                  rdfs:label "driver code"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#driverName
+:driverName rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Driver ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Full name of a driver."@en ;
+                  rdfs:label "driver name"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#driverDateOfBirth
+:driverDateOfBirth rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Driver ;
+                  rdfs:range xsd:date ;
+                  rdfs:comment "Date of birth of a driver."@en ;
+                  rdfs:label "driver date of birth"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#driverNationality
+:driverNationality rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Driver ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Nationality of a driver."@en ;
+                  rdfs:label "driver Nationality"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#driverWiki
+:driverWiki rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Driver ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Wikipedia article url from a driver."@en ;
+                  rdfs:label "driver wiki"@en .
+
+
+### http://nubbekg.aksw.org/ontology#lapNumber
+:lapNumber rdf:type owl:DatatypeProperty ;
+            rdfs:domain :LapTime ;
+            rdfs:range xsd:int ;
+            rdfs:comment "Lap number of a lap time."@en ;
+            rdfs:label "lap number"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#lapPosition
+:lapPosition rdf:type owl:DatatypeProperty ;
+            rdfs:domain :LapTime ;
+            rdfs:range xsd:int ;
+            rdfs:comment "Position of a driver at a lap time."@en ;
+            rdfs:label "lap position"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#lapTime
+:lapTime rdf:type owl:DatatypeProperty ;
+            rdfs:domain :LapTime ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Lap time in a readable format."@en ;
+            rdfs:label "lap time"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#lapTimeInMilliseconds
+:lapTimeInMilliseconds rdf:type owl:DatatypeProperty ;
+            rdfs:domain :LapTime ;
+            rdfs:range xsd:int ;
+            rdfs:comment "Lap time in milliseconds."@en ;
+            rdfs:label "lap time in milliseconds"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#pitStopNumber
+:pitStopNumber rdf:type owl:DatatypeProperty ;
+            rdfs:domain :PitStop ;
+            rdfs:range xsd:int ;
+            rdfs:comment "The nominal number of the pit stop event."@en ;
+            rdfs:label "pit stop number"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#pitStopLap
+:pitStopLap rdf:type owl:DatatypeProperty ;
+            rdfs:domain :PitStop ;
+            rdfs:range xsd:int ;
+            rdfs:comment "The lap number where the pit stop event happened."@en ;
+            rdfs:label "pit stop lap"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#pitStopTime
+:pitStopTime rdf:type owl:DatatypeProperty ;
+            rdfs:domain :PitStop ;
+            rdfs:range xsd:string ;
+            rdfs:comment "The time where the pit stop event happened."@en ;
+            rdfs:label "pit stop time"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#pitStopDuration
+:pitStopDuration rdf:type owl:DatatypeProperty ;
+            rdfs:domain :PitStop ;
+            rdfs:range xsd:string ;
+            rdfs:comment "The duration of the pit stop event."@en ;
+            rdfs:label "pit stop duration"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#pitStopDurationInMilliseconds
+:pitStopDurationInMilliseconds rdf:type owl:DatatypeProperty ;
+            rdfs:domain :PitStop ;
+            rdfs:range xsd:int ;
+            rdfs:comment "The duration of the pit stop event in milliseconds."@en ;
+            rdfs:label "pit stop duration in milliseconds"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#qualifyingPosition
+:qualifyingPosition rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Qualifying ;
+            rdfs:range xsd:int ;
+            rdfs:comment "The position of the driver at the qualifying event."@en ;
+            rdfs:label "qualifying position"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#qualifyingTimeQ1
+:qualifyingTimeQ1 rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Qualifying ;
+            rdfs:range xsd:string ;
+            rdfs:comment "The time of the driver at the Q1 qualifying event."@en ;
+            rdfs:label "qualifying time Q1"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#qualifyingTimeQ2
+:qualifyingTimeQ2 rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Qualifying ;
+            rdfs:range xsd:string ;
+            rdfs:comment "The time of the driver at the Q2 qualifying event."@en ;
+            rdfs:label "qualifying time Q2"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#qualifyingTimeQ3
+:qualifyingTimeQ3 rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Qualifying ;
+            rdfs:range xsd:string ;
+            rdfs:comment "The time of the driver at the Q3 qualifying event."@en ;
+            rdfs:label "qualifying time Q3"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#raceRound
+:raceRound rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Race ;
+            rdfs:range xsd:int ;
+            rdfs:comment "The round number of the race event."@en ;
+            rdfs:label "race round"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#raceName
+:raceName rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Race ;
+            rdfs:range xsd:string ;
+            rdfs:comment "The name of the race event."@en ;
+            rdfs:label "Race name"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#raceDate
+:raceDate rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Race ;
+            rdfs:range xsd:date ;
+            rdfs:comment "The date of the race event."@en ;
+            rdfs:label "Race date"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#raceWiki
+:raceWiki rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Race ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Wikipedia article url of the race event."@en ;
+            rdfs:label "Race wiki"@en .
+
+
+### http://nubbekg.aksw.org/ontology#seasonYear
+:seasonYear rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Season ;
+            rdfs:range xsd:int ;
+            rdfs:comment "The year of the season."@en ;
+            rdfs:label "season year"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#seasonWiki
+:seasonWiki rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Season ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Wikipedia article url of the season."@en ;
+            rdfs:label "season wiki"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#gridPosition
+:gridPosition rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Result ;
+                  rdfs:range xsd:int ;
+                  rdfs:comment "The starting grid position of the driver."@en ;
+                  rdfs:label "grid position"@en .
+
+
+### http://nubbekg.aksw.org/ontology#resultPosition
+:resultPosition rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Result ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "The finishing position of the driver."@en ;
+                  rdfs:label "result position"@en .
+
+
+### http://nubbekg.aksw.org/ontology#totalLaps
+:totalLaps rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Result ;
+            rdfs:range xsd:int ;
+            rdfs:comment "The total amount of laps completed by the driver."@en ;
+            rdfs:label "total laps"@en .
+
+
+### http://nubbekg.aksw.org/ontology#totalTime
+:totalTime rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Result ;
+            rdfs:range xsd:string ;
+            rdfs:comment "The total time of the driver to complete the race."@en ;
+            rdfs:label "total time"@en .
+
+
+### http://nubbekg.aksw.org/ontology#totalTimeInMilliseconds
+:totalTimeInMilliseconds rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Result ;
+            rdfs:range xsd:int ;
+            rdfs:comment "The total time of the driver to complete the race in milliseconds."@en ;
+            rdfs:label "total time in milliseconds"@en .
+
+
+### http://nubbekg.aksw.org/ontology#fastestLap
+:fastestLap rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Result ;
+            rdfs:range xsd:int ;
+            rdfs:comment "The lap number of the driver's fastest lap."@en ;
+            rdfs:label "fastest lap"@en .
+
+
+### http://nubbekg.aksw.org/ontology#fastestLapRank
+:fastestLapRank rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Result ;
+            rdfs:range xsd:int ;
+            rdfs:comment "The rank of the fastest lap time of the driver."@en ;
+            rdfs:label "fastest lap rank"@en .
+
+
+### http://nubbekg.aksw.org/ontology#fastestLapTime
+:fastestLapTime rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Result ;
+            rdfs:range xsd:string ;
+            rdfs:comment "The fastest lap time of the driver."@en ;
+            rdfs:label "fastest lap time"@en .
+
+
+### http://nubbekg.aksw.org/ontology#statusName
+:statusName rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Status ;
+            rdfs:range xsd:string ;
+            rdfs:comment "The name of the status."@en ;
+            rdfs:label "status name"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://nubbekg.aksw.org/ontology#Driver
+:Driver rdf:type owl:Class ;
+          rdfs:comment "A f1 driver."@en ;
+          rdfs:label "Driver"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#Result
+:Result rdf:type owl:Class ;
+       rdfs:comment "A result of a race."@en ;
+       rdfs:label "Result"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#Status
+:Status rdf:type owl:Class ;
+             rdfs:comment "A status of a result."@en ;
+             rdfs:label "Status"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#Constructor
+:Constructor rdf:type owl:Class ;
+                rdfs:comment "A constructor in the f1 championship."@en ;
+                rdfs:label "Constructor"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#SprintResult
+:SprintResult rdf:type owl:Class ;
+      rdfs:subClassOf :Result ;
+      rdfs:comment "A special type of result achieved in a sprint."@en ;
+      rdfs:label "Sprint result"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#Season
+:Season rdf:type owl:Class ;
+          rdfs:comment "A formula 1 season where the races are organized."@en ;
+          rdfs:label "Season"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#RaceResult
+:RaceResult rdf:type owl:Class ;
+                           rdfs:subClassOf :Result ;
+                           rdfs:comment "A special type of result achieved in a race."@en ;
+                           rdfs:label "Race result"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#Race
+:Race rdf:type owl:Class ;
+          rdfs:comment "Race event where a Grand Prix is held."@en ;
+          rdfs:label "Race"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#LapTime
+:LapTime rdf:type owl:Class ;
+            rdfs:comment "Lap times achieved by drivers at a race."@en ;
+            rdfs:label "Lap time"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#Circuit
+:Circuit rdf:type owl:Class ;
+            rdfs:comment "Race venue where races can be held at."@en ;
+            rdfs:label "Circuit"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#Location
+:Location rdf:type owl:Class ;
+           rdfs:comment "A location of a circuit."@en ;
+           rdfs:label "Location"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#Qualifying
+:Qualifying rdf:type owl:Class ;
+           rdfs:comment "The qualifying for a race event."@en ;
+           rdfs:label "Qualifying"@en .
+
+
+###  http://nubbekg.aksw.org/ontology#PitStop
+:PitStop rdf:type owl:Class ;
+           rdfs:comment "Event where a driver stops at the pit lane for service."@en ;
+           rdfs:label "Pit stop"@en .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/
